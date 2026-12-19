@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSEB Class 10 Quiz</title>
+<style>
+:root{--green:#137a43;--pale:#eaf7ef;--ink:#172033;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#075b32,#16864c);color:#fff;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,5vw,32px)}header p{margin:8px 0 0;color:#e4f7eb}
+main{max-width:850px;margin:20px auto;padding:0 13px 35px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:15px;box-shadow:0 5px 18px #10243a08}
+h2{font-size:19px;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.subject,.count,.opt,.secondary{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:13px;cursor:pointer;font-weight:700}
+.subject{text-align:left}.subject small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.subject.active,.count.active{border-color:var(--green);background:var(--pale);color:#086333}
+.subject.all{grid-column:1/-1;text-align:center}.counts{display:flex;gap:8px;flex-wrap:wrap}
+.primary{border:0;background:var(--green);color:#fff;border-radius:11px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+.secondary{font-size:14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted)}.track{height:8px;background:#edf1f5;border-radius:20px;margin:12px 0 18px;overflow:hidden}.fill{height:100%;background:var(--green);width:0}
+.question{font-size:20px;line-height:1.55;font-weight:700;margin:12px 0 15px}.voice{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:9px 12px;cursor:pointer}
+.answers{display:grid;gap:9px;margin-top:15px}.opt{text-align:left;font-size:16px;font-weight:500}.opt.correct{border-color:var(--green);background:#e8f7ee}.opt.wrong{border-color:#c43d48;background:#fff0f0}
+.feedback{padding:12px;border-radius:10px;margin-top:13px;font-weight:700}.good{background:#e8f7ee;color:#126b3a}.bad{background:#fff0f0;color:#a72d38}
+.row{display:flex;gap:9px;margin-top:14px}.row>*{flex:1}.row .primary{margin:0}.score{text-align:center;font-size:40px;color:var(--green);font-weight:800}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>BSEB CLASS 10 QUIZ</h1><p>बिहार बोर्ड • Objective Question Practice</p></header>
+<main>
+<section id="setup">
+<div class="card"><h2>📚 विषय चुनें</h2><div class="grid" id="subjects">
+<button class="subject all active" data-s="All">🌟 All Subjects<small>सभी विषयों के मिले-जुले प्रश्न</small></button>
+<button class="subject" data-s="गणित">📐 गणित</button><button class="subject" data-s="विज्ञान">🔬 विज्ञान</button>
+<button class="subject" data-s="सामाजिक विज्ञान">🌍 सामाजिक विज्ञान</button><button class="subject" data-s="हिंदी">📖 हिंदी</button>
+<button class="subject" data-s="English">🔤 English</button><button class="subject" data-s="संस्कृत">🕉️ संस्कृत</button>
+</div></div>
+<div class="card"><h2>🔢 प्रश्नों की संख्या चुनें</h2><div class="counts" id="counts">
+<button class="count active" data-n="25">25</button><button class="count" data-n="50">50</button>
+<button class="count" data-n="80">80</button><button class="count" data-n="100">100</button>
+</div><button class="primary" id="start">क्विज शुरू करें →</button></div>
+</section>
+<section id="quiz" class="hidden"><div class="card">
+<div class="top"><span id="subLabel"></span><span id="counter"></span></div><div class="track"><div class="fill" id="fill"></div></div>
+<div class="top"><span id="done">उत्तर दिए: 0</span><span id="points">स्कोर: 0</span></div>
+<div class="question" id="q"></div><button class="voice" id="hear">🔊 प्रश्न सुनें</button>
+<div class="answers" id="answers"></div><div id="feedback" class="hidden"></div>
+<div class="row"><button class="secondary" id="quit">क्विज छोड़ें</button><button class="primary" id="next" disabled>अगला प्रश्न →</button></div>
+</div></section>
+<section id="result" class="hidden"><div class="card" style="text-align:center"><h2>🎉 आपका रिजल्ट</h2><div class="score" id="score"></div><p id="summary"></p><button class="primary" id="restart">होम पर जाएँ</button></div></section>
+</main>
+<script>
+const seed={
+"गणित":[["यदि a = bq + r, तो शेषफल r की सही शर्त क्या है?",["0 ≤ r < b","0 < r ≤ b","r > b","r = b"],0],["√2 किस प्रकार की संख्या है?",["परिमेय","अपरिमेय","पूर्णांक","प्राकृतिक"],1],["दो धनात्मक पूर्णांकों का HCF × LCM किसके बराबर होता है?",["योग","अंतर","गुणनफल","भागफल"],2]],
+"विज्ञान":[["विद्युत धारा का SI मात्रक क्या है?",["वोल्ट","ओम","एम्पियर","वाट"],2],["प्रकाश संश्लेषण में पौधे कौन-सी गैस लेते हैं?",["ऑक्सीजन","कार्बन डाइऑक्साइड","नाइट्रोजन","हाइड्रोजन"],1],["मानव हृदय में कितने कक्ष होते हैं?",["दो","तीन","चार","पाँच"],2]],
+"सामाजिक विज्ञान":[["भारत की संविधान सभा ने संविधान कब अपनाया?",["15 अगस्त 1947","26 नवंबर 1949","26 जनवरी 1950","2 अक्टूबर 1950"],1],["हरित क्रांति का संबंध मुख्यतः किससे है?",["दुग्ध उत्पादन","खाद्यान्न उत्पादन","मछली उत्पादन","वन संरक्षण"],1]],
+"हिंदी":[["'आकाश' का पर्यायवाची शब्द कौन-सा है?",["पवन","नभ","अग्नि","नीर"],1],["'उन्नति' का विलोम शब्द क्या है?",["प्रगति","विकास","अवनति","सफलता"],2]],
+"English":[["Choose the correct plural form of 'Child'.",["Childs","Childes","Children","Childrens"],2],["Choose the synonym of 'Brave'.",["Coward","Courageous","Weak","Lazy"],1]],
+"संस्कृत":[["'रामः' शब्द में कौन-सा वचन है?",["एकवचन","द्विवचन","बहुवचन","कोई नहीं"],0],["'फलानि' शब्द का वचन क्या है?",["एकवचन","द्विवचन","बहुवचन","कोई नहीं"],2]]
+};
+const subjects=Object.keys(seed);let selected="All",total=25,list=[],pos=0,score=0,done=0,locked=false;
+const el=id=>document.getElementById(id);
+document.querySelectorAll(".subject").forEach(b=>b.onclick=()=>{document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));b.classList.add("active");selected=b.dataset.s});
+document.querySelectorAll(".count").forEach(b=>b.onclick=()=>{document.querySelectorAll(".count").forEach(x=>x.classList.remove("active"));b.classList.add("active");total=+b.dataset.n});
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){let names=selected==="All"?subjects:[selected];let pool=names.flatMap(s=>seed[s].map(x=>({subject:s,q:x[0],o:x[1],a:x[2]})));let count=Math.min(total,pool.length);list=shuffle(pool).slice(0,count);pos=0;score=0;done=0;total=count;el("setup").classList.add("hidden");el("result").classList.add("hidden");el("quiz").classList.remove("hidden");el("subLabel").textContent=selected==="All"?"All Subjects":selected;show()}
+function speak(){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();let x=list[pos],u=new SpeechSynthesisUtterance(x.q);u.lang=x.subject==="English"?"en-IN":"hi-IN";u.rate=.9;speechSynthesis.speak(u)}
+function show(){locked=false;let x=list[pos];el("counter").textContent=`प्रश्न ${pos+1}/${total}`;el("fill").style.width=(pos/total*100)+"%";el("q").textContent=x.q;el("done").textContent=`उत्तर दिए: ${done}`;el("points").textContent=`स्कोर: ${score}`;el("feedback").className="hidden";el("next").disabled=true;el("next").textContent=pos===total-1?"रिजल्ट देखें":"अगला प्रश्न →";el("answers").innerHTML="";
+x.o.forEach((v,i)=>{let b=document.createElement("button");b.className="opt";b.textContent=["A","B","C","D"][i]+". "+v;b.onclick=()=>answer(i);el("answers").appendChild(b)});speak()}
+function answer(i){if(locked)return;locked=true;done++;let x=list[pos],buttons=[...el("answers").children];buttons.forEach((b,j)=>{b.disabled=true;if(j===x.a)b.classList.add("correct");if(j===i&&i!==x.a)b.classList.add("wrong")});let ok=i===x.a;if(ok)score++;el("feedback").className="feedback "+(ok?"good":"bad");el("feedback").textContent=ok?"✓ सही उत्तर!":"✗ सही उत्तर: "+x.o[x.a];el("points").textContent=`स्कोर: ${score}`;el("done").textContent=`उत्तर दिए: ${done}`;el("next").disabled=false}
+function finish(){speechSynthesis?.cancel?.();el("quiz").classList.add("hidden");el("result").classList.remove("hidden");el("score").textContent=`${score}/${done}`;el("summary").textContent=`सही उत्तर: ${score} • गलत उत्तर: ${done-score} • प्रतिशत: ${done?Math.round(score/done*100):0}%`}
+el("start").onclick=start;el("hear").onclick=speak;el("next").onclick=()=>{if(pos<total-1){pos++;show()}else finish()};el("quit").onclick=finish;el("restart").onclick=()=>{el("result").classList.add("hidden");el("setup").classList.remove("hidden")};
+</script>
+</body>
+</html>
